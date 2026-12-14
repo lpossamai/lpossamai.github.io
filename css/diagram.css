@@ -1,0 +1,268 @@
+#diagram {
+  width: min(94vw, 560px);
+  margin: auto;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+}
+
+#diagram::backdrop {
+  background: rgb(3 15 40 / 65%);
+}
+
+html:has(#diagram[open]) {
+  overflow: hidden;
+}
+
+#close-diagram {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  font-size: 1.75rem;
+}
+
+.drawing-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-left: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.drawing-head span {
+  white-space: nowrap;
+}
+
+.drawing-head span:first-child {
+  color: var(--mark);
+  font-weight: 600;
+}
+
+#diagram-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawing-coords {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#component { display: none; }
+
+@media (max-width: 560px), (pointer: coarse) {
+  .drawing-coords { display: none; }
+  #component {
+    display: block;
+    width: calc(100% - 28px);
+    margin: 12px auto 0;
+    padding: 10px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    color: var(--ink);
+    background: var(--paper);
+    font: 1rem var(--font-sans);
+  }
+}
+
+.drawing-canvas {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 14px 10px;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  max-height: max(240px, 100dvh - 295px);
+  overflow: visible;
+  font-family: var(--font-mono);
+}
+
+.plan-stroke,
+.plan-box,
+.plan-zone,
+.plan-flow,
+.plan-leader,
+.plan-dim-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+.plan-box {
+  fill: var(--paper-raised);
+  transition: fill 200ms var(--ease), stroke 200ms var(--ease);
+}
+
+.plan-box--soft {
+  fill: var(--mark-soft);
+  stroke-dasharray: none;
+}
+
+.plan-box--accent {
+  stroke: var(--mark);
+  stroke-width: 1.75;
+}
+
+.plan-zone {
+  stroke-dasharray: 8 4 2 4;
+  stroke: var(--rule-strong);
+}
+
+.plan-flow {
+  stroke: var(--ink-2);
+}
+
+.plan-leader {
+  stroke: var(--mark);
+  stroke-dasharray: 3 3;
+}
+
+.plan-arrowhead {
+  fill: var(--ink-2);
+}
+
+.plan-gate {
+  fill: var(--mark);
+}
+
+.plan-tab {
+  fill: var(--ink);
+}
+
+.plan-tab-text {
+  fill: var(--paper-raised);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.plan-label {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.plan-caption {
+  fill: var(--ink-3);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.plan-balloon {
+  fill: var(--paper-raised);
+  stroke: var(--mark);
+  stroke-width: 1.25;
+}
+
+.plan-balloon-text {
+  fill: var(--mark);
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.plan-dim-line {
+  stroke: var(--mark);
+  stroke-width: 1;
+}
+
+.plan-dim .plan-arrowhead {
+  fill: var(--mark);
+}
+
+.plan-dim-bg {
+  fill: var(--paper-raised);
+}
+
+.plan-dim-text {
+  fill: var(--mark);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+/* Interactive parts */
+.part {
+  cursor: crosshair;
+  outline: none;
+  transition: opacity 240ms var(--ease);
+}
+
+.drawing.has-active .part:not(.is-active) {
+  opacity: 0.38;
+}
+
+.part.is-active .plan-box,
+.part.is-active .plan-stroke {
+  stroke: var(--mark);
+}
+
+.part.is-active .plan-box {
+  fill: var(--mark-soft);
+}
+
+.part:focus-visible .plan-box,
+.part:focus-visible .plan-zone {
+  stroke-width: 2.5;
+}
+
+/* CAD crosshair */
+.crosshair {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--mark);
+  transition: opacity 160ms linear;
+}
+
+.crosshair--x {
+  width: 100%;
+  height: 1px;
+}
+
+.crosshair--y {
+  width: 1px;
+  height: 100%;
+}
+
+.drawing-canvas.is-tracking .crosshair {
+  opacity: 0.35;
+}
+
+.drawing-detail {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  min-height: 110px;
+  padding: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.drawing-detail-ref {
+  flex: none;
+  padding: 2px 6px;
+  border: 1px solid var(--mark);
+  color: var(--mark);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

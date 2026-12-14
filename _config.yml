@@ -3,3 +3,6 @@ include:
   - .well-known
 exclude:
   - Makefile
+  - README.md
+  - tests
+  - output

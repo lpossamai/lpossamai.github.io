@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 568 520" fill="none" stroke="#16376c" stroke-width="1.35" stroke-linejoin="round">
+  <title>Exploded view of a secure AI platform</title>
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#7799ce" stroke-width=".8" d="M-1 1l2-2M0 4l4-4M3 5l2-2"/>
+    </pattern>
+    <pattern id="mesh" width="12" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0l12 6M0 6L12 0" stroke="#c3d6f9" stroke-width=".65"/>
+    </pattern>
+    <path id="surface" d="M0-84 168 0 0 84-168 0Z"/>
+    <g id="plate">
+      <path d="M-168 0V13L0 97 168 13V0" fill="#eef5ff"/>
+      <path d="M0 84V97L168 13V0Z" fill="url(#hatch)"/>
+      <use xlink:href="#surface" fill="#fbfdff"/>
+      <path d="M0-78 156 0 0 78-156 0Z" stroke="#769bdf" stroke-width="1"/>
+      <path d="M-168 9L0 93 168 9" stroke-width=".85"/>
+      <g fill="#174dff" stroke="none">
+        <ellipse rx="3.5" ry="1.8" cy="72"/><ellipse rx="3.5" ry="1.8" cy="-72"/>
+        <ellipse rx="3.5" ry="1.8" cx="144"/><ellipse rx="3.5" ry="1.8" cx="-144"/>
+      </g>
+    </g>
+    <g id="ports" fill="#16376c" stroke="none">
+      <rect width="3" height="12"/><rect x="5" width="3" height="12"/><rect x="10" width="3" height="12"/>
+      <rect x="15" width="3" height="12"/><rect x="20" width="3" height="12"/><rect x="25" width="3" height="12"/>
+    </g>
+    <g id="server">
+      <path d="M-165 0V28L0 110.5 165 28V0L0-82.5Z" fill="#f7faff"/>
+      <path d="M0 82.5V110.5L165 28V0Z" fill="#dce9ff"/>
+      <path d="M0 82.5V110.5L165 28V0Z" fill="url(#hatch)"/>
+      <path d="M-165 0L0 82.5 165 0M-165 24L0 106.5 165 24"/>
+      <g transform="matrix(1 .5 0 1 -159 7)">
+        <rect width="153" height="16" fill="#eff5ff"/>
+        <path stroke="#184eff" stroke-width="4" d="M7 8h5m4 0h5m4 0h5"/>
+        <use xlink:href="#ports" x="54" y="2"/><use xlink:href="#ports" x="86" y="2"/><use xlink:href="#ports" x="118" y="2"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 8 83)" fill="#f9fcff">
+        <rect width="48" height="16"/><rect x="52" width="48" height="16"/><rect x="104" width="45" height="16"/>
+        <path d="M5 4h28v8H5zM57 4h28v8H57zM109 4h28v8h-28z" fill="#c3d8ff"/>
+        <path d="M38 8h5m47 0h5m45 0h5" stroke="#164cff" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="pin" stroke-width="1">
+      <path d="M0 0v6l-10 5v4l-5 2.5" stroke-width="4" stroke="#153781"/>
+      <path d="M0 0v6l-10 5v3" stroke="#e3eeff" stroke-width="2"/>
+    </g>
+    <g id="chip-side">
+      <use xlink:href="#pin"/><use xlink:href="#pin" x="9" y="4.5"/><use xlink:href="#pin" x="18" y="9"/>
+      <use xlink:href="#pin" x="27" y="13.5"/><use xlink:href="#pin" x="36" y="18"/>
+      <use xlink:href="#pin" x="45" y="22.5"/><use xlink:href="#pin" x="54" y="27"/>
+    </g>
+    <g id="traces" stroke="#215cff" stroke-width="1.5">
+      <path d="M-40-10h-50l-13 6h-24M-40-18h-47l-15-8M-40-25h-28l-18-9M-40-32l-26-13M-32-36l-27-14M-24-40v-8l-19-10M-14-40v-15L0-62"/>
+      <g fill="white">
+        <circle cx="-127" cy="-4" r="2.6"/><circle cx="-102" cy="-26" r="2.6"/><circle cx="-86" cy="-34" r="2.6"/>
+        <circle cx="-66" cy="-45" r="2.6"/><circle cx="-43" cy="-58" r="2.6"/><circle cy="-62" r="2.6"/>
+      </g>
+    </g>
+    <g id="guides" stroke="#6287be" stroke-dasharray="4 5" stroke-width="1">
+      <path d="M-168 0v135M168 0v135M0 85v135M-100 50v135M100 50v135"/>
+      <path d="M-147 12v122M147 12v122" stroke="#164cff" stroke-dasharray="2 3"/>
+    </g>
+    <g id="bolt" fill="#fff" stroke="#164cff">
+      <ellipse rx="6" ry="3.5"/><ellipse rx="2" ry="1" fill="#164cff"/>
+    </g>
+    <path id="cross" d="M-6 0H6M0-6V6"/>
+  </defs>
+
+  <!-- Construction lines and registration marks -->
+  <g stroke="#98b1d6" stroke-width="1">
+    <use xlink:href="#cross" x="18" y="25"/><use xlink:href="#cross" x="550" y="25"/>
+    <use xlink:href="#cross" x="18" y="493"/><use xlink:href="#cross" x="550" y="493"/>
+    <path d="M245 5V516M77 57V435M413 57V435M22 80l440 220M22 300 462 80M22 346l312 156M156 502l312-156M22 203l380 190M88 393l380-190" stroke-dasharray="6 6" opacity=".75"/>
+  </g>
+  <g transform="translate(245 107)">
+    <!-- Cloud infrastructure -->
+    <use xlink:href="#surface" y="320" fill="url(#hatch)" stroke="none" opacity=".55"/>
+    <use xlink:href="#server" y="293"/>
+    <use xlink:href="#server" y="264"/>
+    <g transform="translate(0 252)">
+      <use xlink:href="#plate"/>
+      <use xlink:href="#surface" transform="scale(.88)" fill="url(#mesh)" stroke="none"/>
+      <path d="M0-55 110 0 0 55-110 0ZM-125 7l125 62L125 7" stroke="#4d79d1"/>
+      <g stroke="#2355ff" stroke-width="2"><path d="M-95 20l42 21h9l30 15m109-36L53 41h-9L14 56"/></g>
+      <use xlink:href="#bolt" x="-119"/><use xlink:href="#bolt" x="119"/><use xlink:href="#bolt" y="57"/>
+    </g>
+    <use xlink:href="#guides" y="117"/>
+    <!-- Security boundary -->
+    <g transform="translate(0 126)">
+      <use xlink:href="#plate"/>
+      <path d="M-167 5L0 88.5 167 5" stroke="#174eff" stroke-width="4"/>
+      <path d="M0-66 132 0 0 66-132 0Z" fill="url(#mesh)" stroke="#215cff" stroke-dasharray="5 3"/>
+      <path d="M-94-9l-18 9 80 40m126-49 18 9-80 40" stroke="#215cff" stroke-width="2"/>
+      <use xlink:href="#bolt" x="-112"/><use xlink:href="#bolt" x="112"/>
+      <g transform="matrix(.86 .43 -1 .5 0 7)" stroke="#164cff">
+        <path d="M0-54Q25-39 51-37V-3Q50 33 0 62Q-50 33-51-3V-37Q-25-39 0-54Z" fill="#174eff" stroke-width="3"/>
+        <path d="M0-43Q21-32 41-30V-4Q40 25 0 50Q-40 25-41-4V-30Q-21-32 0-43Z" stroke="white" stroke-width="2.5"/>
+        <path d="M-19 2l14 14L21-13" stroke="white" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <use xlink:href="#guides" y="-9"/>
+    <!-- AI processor and signal paths -->
+    <use xlink:href="#plate"/>
+    <use xlink:href="#traces"/><use xlink:href="#traces" transform="scale(-1 1)"/>
+    <use xlink:href="#traces" transform="scale(1 -1)"/><use xlink:href="#traces" transform="scale(-1 -1)"/>
+    <path d="M-122 5h33l22 11M122 5H89L67 16" stroke="#174eff"/>
+    <path d="M-79-16V1L0 41 79 1V-16" fill="#113dba"/>
+    <path d="M-79-8L0 32 79-8M0 24V41" stroke="#84b1ff"/>
+    <use xlink:href="#chip-side" x="-66" y="-3"/>
+    <use xlink:href="#chip-side" transform="translate(66 -3) scale(-1 1)"/>
+    <path d="M-79-16L0-56 79-16 0 24Z" fill="#174eff"/>
+    <path d="M-69-16L0-51 69-16 0 19Z" stroke="#8ebaff"/>
+    <path d="M-57-16L0-45 57-16 0 13Z" stroke="#6093ff" stroke-width=".8"/>
+    <text transform="matrix(1 .51 -1 .51 0 -16)" text-anchor="middle" y="12" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#fff" stroke="none">AI</text>
+  </g>
+  <!-- Leaders -->
+  <g stroke="#174eff">
+    <path d="M338 86l48-42h64M393 236l46-44h27M395 411l52 36h22"/>
+    <g fill="#174eff"><circle cx="338" cy="86" r="4"/><circle cx="393" cy="236" r="4"/><circle cx="395" cy="411" r="4"/></g>
+  </g>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" letter-spacing="1" fill="#183762" stroke="none">
+    <text x="459" y="48">AI RUNTIME</text><text x="474" y="196">SECURITY</text><text x="477" y="451">CLOUD</text>
+  </g>
+</svg>

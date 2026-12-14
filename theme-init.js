@@ -11,5 +11,4 @@
     theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
   root.setAttribute('data-theme', theme);
-  root.classList.add('js');
 })();
